@@ -1,0 +1,95 @@
+esphome:
+  name: esphome-web-1457dc
+  friendly_name: ESPHome Ebike
+  min_version: 2025.11.0
+  name_add_mac_suffix: false
+
+esp32:
+  variant: esp32c6
+  framework:
+    type: esp-idf
+
+# Enable logging
+logger:
+
+# Enable Home Assistant API
+api:
+
+# Allow Over-The-Air updates
+ota:
+- platform: esphome
+
+wifi: # Get the SSID and password from the captive portal.
+  ap:
+
+captive_portal:
+
+# Hardware PWM on XIAO ESP32C6 pad D5 (GPIO23 / SCL)
+output:
+  - platform: ledc
+    pin: GPIO23
+    id: xiao_d5_pwm
+    frequency: 9765 Hz
+
+switch:
+  - platform: template
+    name: "Throttle PWM Manual"
+    id: pwm_manual_mode
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    turn_on_action:
+      - if:
+          condition:
+            lambda: "return id(throttle_pwm_output_duty).state <= 0.0f;"
+          then:
+            - output.turn_off: xiao_d5_pwm
+          else:
+            - output.turn_on: xiao_d5_pwm
+            - output.set_level:
+                id: xiao_d5_pwm
+                level: !lambda "return id(throttle_pwm_output_duty).state;"
+    turn_off_action:
+      - output.turn_off: xiao_d5_pwm
+
+sensor:
+  - platform: wifi_signal
+    name: Wi-Fi Signal
+  - platform: uptime
+    type: timestamp
+    name: Uptime
+  - platform: internal_temperature
+    name: Internal Temperature
+
+number:
+  - platform: template
+    name: "Throttle PWM Output Duty"
+    id: throttle_pwm_output_duty
+    optimistic: true
+    restore_value: true
+    min_value: 0
+    max_value: 1
+    step: 0.005
+    mode: slider
+    set_action:
+      - if:
+          condition:
+            switch.is_on: pwm_manual_mode
+          then:
+            - if:
+                condition:
+                  lambda: "return x <= 0.0f;"
+                then:
+                  - output.turn_off: xiao_d5_pwm
+                else:
+                  - output.turn_on: xiao_d5_pwm
+                  - output.set_level:
+                      id: xiao_d5_pwm
+                      level: !lambda "return x;"
+
+# Needed for uptime
+time:
+  - platform: homeassistant
+    id: homeassistant_time
+
+web_server:
+  port: 80
