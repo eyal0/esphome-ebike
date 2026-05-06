@@ -98,7 +98,7 @@ sensor:
     timeout: 1s
     internal_filter: 35ms
     filters:
-      - throttle_average: 2s
+      - throttle_average: 0.5s
     on_value:
       - if:
           condition:
