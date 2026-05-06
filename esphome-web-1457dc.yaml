@@ -62,8 +62,8 @@ sensor:
 
   # XIAO ESP32-C6 silkscreen D0 = GPIO0 (default: rate in pulses/min)
   - platform: pulse_meter
-    name: "D0 Pulse Rate"
-    id: xiao_d0_pulse_meter
+    name: "Pedal Assist Pulse Rate"
+    id: pedal_assist_pulse_meter
     pin:
       number: GPIO0
       mode:
@@ -75,6 +75,107 @@ sensor:
       - throttle_average: 2s
 
 number:
+  # One slider per assist index x ∈ {0, 100, …, 1000}; same 0–1 semantics as throttle slider
+  - platform: template
+    name: "Pedal Assist Rate 0"
+    id: pedal_assist_rate_0
+    optimistic: true
+    restore_value: true
+    min_value: 0
+    max_value: 1
+    step: 0.005
+    mode: slider
+  - platform: template
+    name: "Pedal Assist Rate 100"
+    id: pedal_assist_rate_100
+    optimistic: true
+    restore_value: true
+    min_value: 0
+    max_value: 1
+    step: 0.005
+    mode: slider
+  - platform: template
+    name: "Pedal Assist Rate 200"
+    id: pedal_assist_rate_200
+    optimistic: true
+    restore_value: true
+    min_value: 0
+    max_value: 1
+    step: 0.005
+    mode: slider
+  - platform: template
+    name: "Pedal Assist Rate 300"
+    id: pedal_assist_rate_300
+    optimistic: true
+    restore_value: true
+    min_value: 0
+    max_value: 1
+    step: 0.005
+    mode: slider
+  - platform: template
+    name: "Pedal Assist Rate 400"
+    id: pedal_assist_rate_400
+    optimistic: true
+    restore_value: true
+    min_value: 0
+    max_value: 1
+    step: 0.005
+    mode: slider
+  - platform: template
+    name: "Pedal Assist Rate 500"
+    id: pedal_assist_rate_500
+    optimistic: true
+    restore_value: true
+    min_value: 0
+    max_value: 1
+    step: 0.005
+    mode: slider
+  - platform: template
+    name: "Pedal Assist Rate 600"
+    id: pedal_assist_rate_600
+    optimistic: true
+    restore_value: true
+    min_value: 0
+    max_value: 1
+    step: 0.005
+    mode: slider
+  - platform: template
+    name: "Pedal Assist Rate 700"
+    id: pedal_assist_rate_700
+    optimistic: true
+    restore_value: true
+    min_value: 0
+    max_value: 1
+    step: 0.005
+    mode: slider
+  - platform: template
+    name: "Pedal Assist Rate 800"
+    id: pedal_assist_rate_800
+    optimistic: true
+    restore_value: true
+    min_value: 0
+    max_value: 1
+    step: 0.005
+    mode: slider
+  - platform: template
+    name: "Pedal Assist Rate 900"
+    id: pedal_assist_rate_900
+    optimistic: true
+    restore_value: true
+    min_value: 0
+    max_value: 1
+    step: 0.005
+    mode: slider
+  - platform: template
+    name: "Pedal Assist Rate 1000"
+    id: pedal_assist_rate_1000
+    optimistic: true
+    restore_value: true
+    min_value: 0
+    max_value: 1
+    step: 0.005
+    mode: slider
+
   - platform: template
     name: "Throttle PWM Output Duty"
     id: throttle_pwm_output_duty
