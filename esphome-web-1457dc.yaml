@@ -66,17 +66,9 @@ switch:
                 id: xiao_d5_pwm
                 level: !lambda "return id(throttle_pwm_output_duty).state;"
     turn_off_action:
-      - if:
-          condition:
-            lambda: "return !id(pedal_pulse_meter_has_value);"
-          then:
-            - output.turn_on: xiao_d5_pwm
-            - output.set_level:
-                id: xiao_d5_pwm
-                level: !lambda "return 1.0f;"
-          else:
-            - output.turn_off: xiao_d5_pwm
-
+      - number.set:
+          id: throttle_pwm_output_duty
+          value: 1.0
 sensor:
   - platform: wifi_signal
     name: Wi-Fi Signal
