@@ -73,6 +73,89 @@ sensor:
     internal_filter: 35ms
     filters:
       - throttle_average: 2s
+    on_value:
+      - if:
+          condition:
+            switch.is_off: pwm_manual_mode
+          then:
+            - lambda: |-
+                float r = id(pedal_assist_pulse_meter).state;
+                if (isnan(r)) {
+                  id(xiao_d5_pwm).turn_off();
+                  return;
+                }
+                if (r < 0.0f)
+                  r = 0.0f;
+                if (r > 1000.0f)
+                  r = 1000.0f;
+                auto gv = [](float v) { return isnan(v) ? 0.0f : v; };
+                float duty;
+                if (r >= 1000.0f) {
+                  duty = gv(id(pedal_assist_rate_1000).state);
+                } else {
+                  int seg = (int) (r / 100.0f);
+                  if (seg < 0)
+                    seg = 0;
+                  if (seg > 9)
+                    seg = 9;
+                  float t = (r - seg * 100.0f) / 100.0f;
+                  float y0, y1;
+                  switch (seg) {
+                    case 0:
+                      y0 = gv(id(pedal_assist_rate_0).state);
+                      y1 = gv(id(pedal_assist_rate_100).state);
+                      break;
+                    case 1:
+                      y0 = gv(id(pedal_assist_rate_100).state);
+                      y1 = gv(id(pedal_assist_rate_200).state);
+                      break;
+                    case 2:
+                      y0 = gv(id(pedal_assist_rate_200).state);
+                      y1 = gv(id(pedal_assist_rate_300).state);
+                      break;
+                    case 3:
+                      y0 = gv(id(pedal_assist_rate_300).state);
+                      y1 = gv(id(pedal_assist_rate_400).state);
+                      break;
+                    case 4:
+                      y0 = gv(id(pedal_assist_rate_400).state);
+                      y1 = gv(id(pedal_assist_rate_500).state);
+                      break;
+                    case 5:
+                      y0 = gv(id(pedal_assist_rate_500).state);
+                      y1 = gv(id(pedal_assist_rate_600).state);
+                      break;
+                    case 6:
+                      y0 = gv(id(pedal_assist_rate_600).state);
+                      y1 = gv(id(pedal_assist_rate_700).state);
+                      break;
+                    case 7:
+                      y0 = gv(id(pedal_assist_rate_700).state);
+                      y1 = gv(id(pedal_assist_rate_800).state);
+                      break;
+                    case 8:
+                      y0 = gv(id(pedal_assist_rate_800).state);
+                      y1 = gv(id(pedal_assist_rate_900).state);
+                      break;
+                    default:
+                      y0 = gv(id(pedal_assist_rate_900).state);
+                      y1 = gv(id(pedal_assist_rate_1000).state);
+                      break;
+                  }
+                  duty = y0 + t * (y1 - y0);
+                }
+                if (isnan(duty))
+                  duty = 0.0f;
+                if (duty < 0.0f)
+                  duty = 0.0f;
+                if (duty > 1.0f)
+                  duty = 1.0f;
+                if (duty <= 0.0f) {
+                  id(xiao_d5_pwm).turn_off();
+                } else {
+                  id(xiao_d5_pwm).turn_on();
+                  id(xiao_d5_pwm).set_level(duty);
+                }
 
 number:
   # One slider per assist index x ∈ {0, 100, …, 1000}; same 0–1 semantics as throttle slider
