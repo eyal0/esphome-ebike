@@ -71,6 +71,8 @@ sensor:
         pullup: true
     timeout: 1s
     internal_filter: 35ms
+    filters:
+      - throttle_average: 2s
 
 number:
   - platform: template
