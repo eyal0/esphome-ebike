@@ -60,6 +60,18 @@ sensor:
   - platform: internal_temperature
     name: Internal Temperature
 
+  # XIAO ESP32-C6 silkscreen D0 = GPIO0 (default: rate in pulses/min)
+  - platform: pulse_meter
+    name: "D0 Pulse Rate"
+    id: xiao_d0_pulse_meter
+    pin:
+      number: GPIO0
+      mode:
+        input: true
+        pullup: true
+    timeout: 1s
+    internal_filter: 35ms
+
 number:
   - platform: template
     name: "Throttle PWM Output Duty"
