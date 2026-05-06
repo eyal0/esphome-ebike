@@ -87,10 +87,17 @@ sensor:
       mode:
         input: true
         pullup: true
-    timeout: 1s
+    timeout: 0.5s
     internal_filter: 35ms
     filters:
-      - throttle_average: 0.5s
+      - throttle_average: 0.2s
+      - heartbeat:
+          period: 0.2s
+          optimistic: true
+      - sliding_window_moving_average:
+          window_size: 15
+          send_every: 1
+          send_first_at: 1
     on_value:
       - if:
           condition:
