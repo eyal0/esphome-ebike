@@ -3,6 +3,17 @@ esphome:
   friendly_name: ESPHome Ebike
   min_version: 2025.11.0
   name_add_mac_suffix: false
+  on_boot:
+    priority: 800
+    then:
+      - if:
+          condition:
+            lambda: "return !id(pwm_manual_mode).state && !id(pedal_pulse_meter_has_value);"
+          then:
+            - output.turn_on: xiao_d5_pwm
+            - output.set_level:
+                id: xiao_d5_pwm
+                level: !lambda "return 1.0f;"
 
 esp32:
   variant: esp32c6
@@ -23,6 +34,12 @@ wifi: # Get the SSID and password from the captive portal.
   ap:
 
 captive_portal:
+
+globals:
+  - id: pedal_pulse_meter_has_value
+    type: bool
+    restore_value: no
+    initial_value: "false"
 
 # Hardware PWM on XIAO ESP32C6 pad D5 (GPIO23 / SCL)
 output:
@@ -49,7 +66,16 @@ switch:
                 id: xiao_d5_pwm
                 level: !lambda "return id(throttle_pwm_output_duty).state;"
     turn_off_action:
-      - output.turn_off: xiao_d5_pwm
+      - if:
+          condition:
+            lambda: "return !id(pedal_pulse_meter_has_value);"
+          then:
+            - output.turn_on: xiao_d5_pwm
+            - output.set_level:
+                id: xiao_d5_pwm
+                level: !lambda "return 1.0f;"
+          else:
+            - output.turn_off: xiao_d5_pwm
 
 sensor:
   - platform: wifi_signal
@@ -79,9 +105,12 @@ sensor:
             switch.is_off: pwm_manual_mode
           then:
             - lambda: |-
+                id(pedal_pulse_meter_has_value) = true;
                 float r = id(pedal_assist_pulse_meter).state;
                 if (isnan(r)) {
-                  id(xiao_d5_pwm).turn_off();
+                  auto call = id(throttle_pwm_output_duty).make_call();
+                  call.set_value(0.0f);
+                  call.perform();
                   return;
                 }
                 if (r < 0.0f)
@@ -150,12 +179,9 @@ sensor:
                   duty = 0.0f;
                 if (duty > 1.0f)
                   duty = 1.0f;
-                if (duty <= 0.0f) {
-                  id(xiao_d5_pwm).turn_off();
-                } else {
-                  id(xiao_d5_pwm).turn_on();
-                  id(xiao_d5_pwm).set_level(duty);
-                }
+                auto call = id(throttle_pwm_output_duty).make_call();
+                call.set_value(duty);
+                call.perform();
 
 number:
   # One slider per assist index x ∈ {0, 100, …, 1000}; same 0–1 semantics as throttle slider
@@ -268,6 +294,30 @@ number:
     max_value: 1
     step: 0.005
     mode: slider
+    on_value:
+      - if:
+          condition:
+            switch.is_off: pwm_manual_mode
+          then:
+            - if:
+                condition:
+                  lambda: "return !id(pedal_pulse_meter_has_value);"
+                then:
+                  - output.turn_on: xiao_d5_pwm
+                  - output.set_level:
+                      id: xiao_d5_pwm
+                      level: !lambda "return 1.0f;"
+                else:
+                  - if:
+                      condition:
+                        lambda: "return x <= 0.0f || isnan(x);"
+                      then:
+                        - output.turn_off: xiao_d5_pwm
+                      else:
+                        - output.turn_on: xiao_d5_pwm
+                        - output.set_level:
+                            id: xiao_d5_pwm
+                            level: !lambda "return x;"
     set_action:
       - if:
           condition:
