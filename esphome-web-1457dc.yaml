@@ -78,6 +78,17 @@ sensor:
   - platform: internal_temperature
     name: Internal Temperature
 
+  # XIAO ESP32-C6 silkscreen D1 = GPIO1 (ADC). Tune attenuation if readings clip or look wrong.
+  - platform: adc
+    pin: GPIO1
+    name: "Throttle Voltage"
+    id: throttle_voltage
+    update_interval: 1s
+    attenuation: auto
+    unit_of_measurement: V
+    accuracy_decimals: 3
+    device_class: voltage
+
   # XIAO ESP32-C6 silkscreen D0 = GPIO0 (default: rate in pulses/min)
   - platform: pulse_meter
     name: "Pedal Assist Pulse Rate"
