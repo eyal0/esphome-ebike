@@ -194,7 +194,7 @@ script:
           if (!isnan(r_nan) || !isnan(v_nan))
             id(assist_sensors_ready) = true;
 
-          float out = (pedal_duty > volt_duty) ? pedal_duty : volt_duty;
+          float out = (pedal_duty < volt_duty) ? pedal_duty : volt_duty;
           if (out < 0.0f)
             out = 0.0f;
           if (out > 1.0f)
