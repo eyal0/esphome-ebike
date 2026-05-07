@@ -1,5 +1,5 @@
 esphome:
-  name: esphome-web-1457dc
+  name: esphome-ebike
   friendly_name: ESPHome Ebike
   min_version: 2025.11.0
   name_add_mac_suffix: false
@@ -28,12 +28,10 @@ api:
 
 # Allow Over-The-Air updates
 ota:
-- platform: esphome
+  - platform: esphome
 
 wifi: # Get the SSID and password from the captive portal.
   ap:
-
-captive_portal:
 
 globals:
   - id: assist_sensors_ready
