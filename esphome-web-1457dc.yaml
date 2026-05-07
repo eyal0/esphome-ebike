@@ -292,12 +292,14 @@ sensor:
       sorting_weight: 0
 
 number:
-  # One slider per assist index x ∈ {0, 100, …, 1000}; same 0–1 semantics as throttle slider
+  # One slider per assist index x ∈ {0, 100, …, 1000}; same 0–1 semantics as throttle slider.
+  # initial_value: linear 1 → 0 over index (used on first flash / after factory reset when restore is empty).
   - platform: template
     name: "Pedal Assist Rate 0"
     id: pedal_assist_rate_0
     optimistic: true
     restore_value: true
+    initial_value: 1.0
     min_value: 0
     max_value: 1
     step: 0.005
@@ -310,6 +312,7 @@ number:
     id: pedal_assist_rate_100
     optimistic: true
     restore_value: true
+    initial_value: 0.9
     min_value: 0
     max_value: 1
     step: 0.005
@@ -322,6 +325,7 @@ number:
     id: pedal_assist_rate_200
     optimistic: true
     restore_value: true
+    initial_value: 0.8
     min_value: 0
     max_value: 1
     step: 0.005
@@ -334,6 +338,7 @@ number:
     id: pedal_assist_rate_300
     optimistic: true
     restore_value: true
+    initial_value: 0.7
     min_value: 0
     max_value: 1
     step: 0.005
@@ -346,6 +351,7 @@ number:
     id: pedal_assist_rate_400
     optimistic: true
     restore_value: true
+    initial_value: 0.6
     min_value: 0
     max_value: 1
     step: 0.005
@@ -358,6 +364,7 @@ number:
     id: pedal_assist_rate_500
     optimistic: true
     restore_value: true
+    initial_value: 0.5
     min_value: 0
     max_value: 1
     step: 0.005
@@ -370,6 +377,7 @@ number:
     id: pedal_assist_rate_600
     optimistic: true
     restore_value: true
+    initial_value: 0.4
     min_value: 0
     max_value: 1
     step: 0.005
@@ -382,6 +390,7 @@ number:
     id: pedal_assist_rate_700
     optimistic: true
     restore_value: true
+    initial_value: 0.3
     min_value: 0
     max_value: 1
     step: 0.005
@@ -394,6 +403,7 @@ number:
     id: pedal_assist_rate_800
     optimistic: true
     restore_value: true
+    initial_value: 0.2
     min_value: 0
     max_value: 1
     step: 0.005
@@ -406,6 +416,7 @@ number:
     id: pedal_assist_rate_900
     optimistic: true
     restore_value: true
+    initial_value: 0.1
     min_value: 0
     max_value: 1
     step: 0.005
@@ -418,6 +429,7 @@ number:
     id: pedal_assist_rate_1000
     optimistic: true
     restore_value: true
+    initial_value: 0.0
     min_value: 0
     max_value: 1
     step: 0.005
@@ -426,12 +438,14 @@ number:
       sorting_group_id: ws_group_pedal_assist
       sorting_weight: 110
 
-  # Throttle ADC curve: control points every 0.2 V from 0–2 V (use with d1_voltage)
+  # Throttle ADC curve: control points every 0.2 V from 0–2 V (ADC id: throttle_voltage).
+  # initial_value: linear 1 → 0 over voltage (used on first flash / after factory reset when restore is empty).
   - platform: template
     name: "Throttle Voltage 0 V"
     id: throttle_voltage_000
     optimistic: true
     restore_value: true
+    initial_value: 1.0
     min_value: 0
     max_value: 1
     step: 0.005
@@ -444,6 +458,7 @@ number:
     id: throttle_voltage_020
     optimistic: true
     restore_value: true
+    initial_value: 0.9
     min_value: 0
     max_value: 1
     step: 0.005
@@ -456,6 +471,7 @@ number:
     id: throttle_voltage_040
     optimistic: true
     restore_value: true
+    initial_value: 0.8
     min_value: 0
     max_value: 1
     step: 0.005
@@ -468,6 +484,7 @@ number:
     id: throttle_voltage_060
     optimistic: true
     restore_value: true
+    initial_value: 0.7
     min_value: 0
     max_value: 1
     step: 0.005
@@ -480,6 +497,7 @@ number:
     id: throttle_voltage_080
     optimistic: true
     restore_value: true
+    initial_value: 0.6
     min_value: 0
     max_value: 1
     step: 0.005
@@ -492,6 +510,7 @@ number:
     id: throttle_voltage_100
     optimistic: true
     restore_value: true
+    initial_value: 0.5
     min_value: 0
     max_value: 1
     step: 0.005
@@ -504,6 +523,7 @@ number:
     id: throttle_voltage_120
     optimistic: true
     restore_value: true
+    initial_value: 0.4
     min_value: 0
     max_value: 1
     step: 0.005
@@ -516,6 +536,7 @@ number:
     id: throttle_voltage_140
     optimistic: true
     restore_value: true
+    initial_value: 0.3
     min_value: 0
     max_value: 1
     step: 0.005
@@ -528,6 +549,7 @@ number:
     id: throttle_voltage_160
     optimistic: true
     restore_value: true
+    initial_value: 0.2
     min_value: 0
     max_value: 1
     step: 0.005
@@ -540,6 +562,7 @@ number:
     id: throttle_voltage_180
     optimistic: true
     restore_value: true
+    initial_value: 0.1
     min_value: 0
     max_value: 1
     step: 0.005
@@ -552,6 +575,7 @@ number:
     id: throttle_voltage_200
     optimistic: true
     restore_value: true
+    initial_value: 0.0
     min_value: 0
     max_value: 1
     step: 0.005
