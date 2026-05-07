@@ -551,5 +551,11 @@ time:
   - platform: homeassistant
     id: homeassistant_time
 
+# Erases all saved ESPHome prefs (Wi‑Fi, globals, restored numbers, etc.) and reboots — use with care.
+button:
+  - platform: factory_reset
+    name: "Factory reset"
+    id: btn_factory_reset
+
 web_server:
   port: 80
