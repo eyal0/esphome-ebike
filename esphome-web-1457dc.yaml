@@ -90,9 +90,9 @@ sensor:
     timeout: 0.5s
     internal_filter: 35ms
     filters:
-      - throttle_average: 0.2s
+      - throttle_average: 0.1s
       - heartbeat:
-          period: 0.2s
+          period: 0.1s
           optimistic: true
       - sliding_window_moving_average:
           window_size: 15
