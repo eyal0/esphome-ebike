@@ -48,7 +48,7 @@ script:
       - lambda: |-
           auto gv = [](float val) { return isnan(val) ? 0.0f : val; };
 
-          float r_nan = id(pedal_assist_pulse_meter).state;
+          float r_nan = id(pedal_assist_pulse_counter).state;
           float v_nan = id(throttle_voltage).state;
           if (isnan(r_nan) && isnan(v_nan))
             return;
@@ -262,23 +262,18 @@ sensor:
       sorting_weight: 0
 
   # XIAO ESP32-C6 silkscreen D0 = GPIO0 (default: rate in pulses/min)
-  - platform: pulse_meter
+  - platform: pulse_counter
     name: "Pedal Assist Pulse Rate"
-    id: pedal_assist_pulse_meter
+    id: pedal_assist_pulse_counter
     pin:
       number: GPIO0
       mode:
         input: true
         pullup: true
-    timeout: 0.5s
-    internal_filter: 35ms
+    update_interval: 0.1s
     filters:
-      - throttle_average: 0.1s
-      - heartbeat:
-          period: 0.1s
-          optimistic: true
       - sliding_window_moving_average:
-          window_size: 15
+          window_size: 10
           send_every: 1
           send_first_at: 1
     on_value:
