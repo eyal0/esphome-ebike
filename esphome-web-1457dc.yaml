@@ -28,7 +28,7 @@ api:
 
 # Allow Over-The-Air updates
 ota:
-- platform: esphome
+  - platform: esphome
 
 wifi: # Get the SSID and password from the captive portal.
   ap:
@@ -129,58 +129,108 @@ script:
               v = 0.0f;
             if (v > 2.0f)
               v = 2.0f;
+            float y0, y1, t;
             if (v >= 2.0f) {
               volt_duty = gv(id(throttle_voltage_200).state);
+            } else if (v >= 1.8f) {
+              t = (v - 1.8f) / 0.2f;
+              y0 = gv(id(throttle_voltage_180).state);
+              y1 = gv(id(throttle_voltage_200).state);
+              volt_duty = y0 + t * (y1 - y0);
+            } else if (v >= 1.6f) {
+              t = (v - 1.6f) / 0.2f;
+              y0 = gv(id(throttle_voltage_160).state);
+              y1 = gv(id(throttle_voltage_180).state);
+              volt_duty = y0 + t * (y1 - y0);
+            } else if (v >= 1.4f) {
+              t = (v - 1.4f) / 0.2f;
+              y0 = gv(id(throttle_voltage_140).state);
+              y1 = gv(id(throttle_voltage_160).state);
+              volt_duty = y0 + t * (y1 - y0);
+            } else if (v >= 1.2f) {
+              t = (v - 1.2f) / 0.2f;
+              y0 = gv(id(throttle_voltage_120).state);
+              y1 = gv(id(throttle_voltage_140).state);
+              volt_duty = y0 + t * (y1 - y0);
+            } else if (v >= 1.0f) {
+              t = (v - 1.0f) / 0.2f;
+              y0 = gv(id(throttle_voltage_100).state);
+              y1 = gv(id(throttle_voltage_120).state);
+              volt_duty = y0 + t * (y1 - y0);
+            } else if (v >= 0.8f) {
+              t = (v - 0.8f) / 0.2f;
+              y0 = gv(id(throttle_voltage_080).state);
+              y1 = gv(id(throttle_voltage_100).state);
+              volt_duty = y0 + t * (y1 - y0);
+            } else if (v >= 0.6f) {
+              t = (v - 0.6f) / 0.2f;
+              y0 = gv(id(throttle_voltage_060).state);
+              y1 = gv(id(throttle_voltage_080).state);
+              volt_duty = y0 + t * (y1 - y0);
+            } else if (v >= 0.5f) {
+              t = (v - 0.5f) / 0.1f;
+              y0 = gv(id(throttle_voltage_050).state);
+              y1 = gv(id(throttle_voltage_060).state);
+              volt_duty = y0 + t * (y1 - y0);
+            } else if (v >= 0.49f) {
+              t = (v - 0.49f) / 0.01f;
+              y0 = gv(id(throttle_voltage_049).state);
+              y1 = gv(id(throttle_voltage_050).state);
+              volt_duty = y0 + t * (y1 - y0);
+            } else if (v >= 0.48f) {
+              t = (v - 0.48f) / 0.01f;
+              y0 = gv(id(throttle_voltage_048).state);
+              y1 = gv(id(throttle_voltage_049).state);
+              volt_duty = y0 + t * (y1 - y0);
+            } else if (v >= 0.47f) {
+              t = (v - 0.47f) / 0.01f;
+              y0 = gv(id(throttle_voltage_047).state);
+              y1 = gv(id(throttle_voltage_048).state);
+              volt_duty = y0 + t * (y1 - y0);
+            } else if (v >= 0.46f) {
+              t = (v - 0.46f) / 0.01f;
+              y0 = gv(id(throttle_voltage_046).state);
+              y1 = gv(id(throttle_voltage_047).state);
+              volt_duty = y0 + t * (y1 - y0);
+            } else if (v >= 0.45f) {
+              t = (v - 0.45f) / 0.01f;
+              y0 = gv(id(throttle_voltage_045).state);
+              y1 = gv(id(throttle_voltage_046).state);
+              volt_duty = y0 + t * (y1 - y0);
+            } else if (v >= 0.44f) {
+              t = (v - 0.44f) / 0.01f;
+              y0 = gv(id(throttle_voltage_044).state);
+              y1 = gv(id(throttle_voltage_045).state);
+              volt_duty = y0 + t * (y1 - y0);
+            } else if (v >= 0.43f) {
+              t = (v - 0.43f) / 0.01f;
+              y0 = gv(id(throttle_voltage_043).state);
+              y1 = gv(id(throttle_voltage_044).state);
+              volt_duty = y0 + t * (y1 - y0);
+            } else if (v >= 0.42f) {
+              t = (v - 0.42f) / 0.01f;
+              y0 = gv(id(throttle_voltage_042).state);
+              y1 = gv(id(throttle_voltage_043).state);
+              volt_duty = y0 + t * (y1 - y0);
+            } else if (v >= 0.41f) {
+              t = (v - 0.41f) / 0.01f;
+              y0 = gv(id(throttle_voltage_041).state);
+              y1 = gv(id(throttle_voltage_042).state);
+              volt_duty = y0 + t * (y1 - y0);
+            } else if (v >= 0.4f) {
+              t = (v - 0.4f) / 0.01f;
+              y0 = gv(id(throttle_voltage_040).state);
+              y1 = gv(id(throttle_voltage_041).state);
+              volt_duty = y0 + t * (y1 - y0);
+            } else if (v >= 0.2f) {
+              t = (v - 0.2f) / 0.2f;
+              y0 = gv(id(throttle_voltage_020).state);
+              y1 = gv(id(throttle_voltage_040).state);
+              volt_duty = y0 + t * (y1 - y0);
             } else {
-              int seg = (int) (v / 0.2f);
-              if (seg < 0)
-                seg = 0;
-              if (seg > 9)
-                seg = 9;
-              float t = (v - seg * 0.2f) / 0.2f;
-              float y0, y1;
-              switch (seg) {
-                case 0:
-                  y0 = gv(id(throttle_voltage_000).state);
-                  y1 = gv(id(throttle_voltage_020).state);
-                  break;
-                case 1:
-                  y0 = gv(id(throttle_voltage_020).state);
-                  y1 = gv(id(throttle_voltage_040).state);
-                  break;
-                case 2:
-                  y0 = gv(id(throttle_voltage_040).state);
-                  y1 = gv(id(throttle_voltage_060).state);
-                  break;
-                case 3:
-                  y0 = gv(id(throttle_voltage_060).state);
-                  y1 = gv(id(throttle_voltage_080).state);
-                  break;
-                case 4:
-                  y0 = gv(id(throttle_voltage_080).state);
-                  y1 = gv(id(throttle_voltage_100).state);
-                  break;
-                case 5:
-                  y0 = gv(id(throttle_voltage_100).state);
-                  y1 = gv(id(throttle_voltage_120).state);
-                  break;
-                case 6:
-                  y0 = gv(id(throttle_voltage_120).state);
-                  y1 = gv(id(throttle_voltage_140).state);
-                  break;
-                case 7:
-                  y0 = gv(id(throttle_voltage_140).state);
-                  y1 = gv(id(throttle_voltage_160).state);
-                  break;
-                case 8:
-                  y0 = gv(id(throttle_voltage_160).state);
-                  y1 = gv(id(throttle_voltage_180).state);
-                  break;
-                default:
-                  y0 = gv(id(throttle_voltage_180).state);
-                  y1 = gv(id(throttle_voltage_200).state);
-                  break;
-              }
+              t = v / 0.2f;
+              y0 = gv(id(throttle_voltage_000).state);
+              y1 = gv(id(throttle_voltage_020).state);
               volt_duty = y0 + t * (y1 - y0);
             }
             if (isnan(volt_duty))
@@ -433,7 +483,7 @@ number:
       sorting_group_id: ws_group_pedal_assist
       sorting_weight: 110
 
-  # Throttle ADC curve: control points every 0.2 V from 0–2 V (ADC id: throttle_voltage).
+  # Throttle ADC curve: anchors every 0.2 V plus 0.01 V steps from 0.4–0.5 V (ADC id: throttle_voltage).
   # initial_value: linear 1 → 0 over voltage (used on first flash / after factory reset when restore is empty).
   - platform: template
     name: "Throttle Voltage 0 V"
@@ -475,6 +525,136 @@ number:
       sorting_group_id: ws_group_throttle_voltage
       sorting_weight: 30
   - platform: template
+    name: "Throttle Voltage 0.41 V"
+    id: throttle_voltage_041
+    optimistic: true
+    restore_value: true
+    initial_value: 0.655
+    min_value: 0
+    max_value: 1
+    step: 0.005
+    mode: slider
+    web_server:
+      sorting_group_id: ws_group_throttle_voltage
+      sorting_weight: 31
+  - platform: template
+    name: "Throttle Voltage 0.42 V"
+    id: throttle_voltage_042
+    optimistic: true
+    restore_value: true
+    initial_value: 0.65
+    min_value: 0
+    max_value: 1
+    step: 0.005
+    mode: slider
+    web_server:
+      sorting_group_id: ws_group_throttle_voltage
+      sorting_weight: 32
+  - platform: template
+    name: "Throttle Voltage 0.43 V"
+    id: throttle_voltage_043
+    optimistic: true
+    restore_value: true
+    initial_value: 0.645
+    min_value: 0
+    max_value: 1
+    step: 0.005
+    mode: slider
+    web_server:
+      sorting_group_id: ws_group_throttle_voltage
+      sorting_weight: 33
+  - platform: template
+    name: "Throttle Voltage 0.44 V"
+    id: throttle_voltage_044
+    optimistic: true
+    restore_value: true
+    initial_value: 0.64
+    min_value: 0
+    max_value: 1
+    step: 0.005
+    mode: slider
+    web_server:
+      sorting_group_id: ws_group_throttle_voltage
+      sorting_weight: 34
+  - platform: template
+    name: "Throttle Voltage 0.45 V"
+    id: throttle_voltage_045
+    optimistic: true
+    restore_value: true
+    initial_value: 0.635
+    min_value: 0
+    max_value: 1
+    step: 0.005
+    mode: slider
+    web_server:
+      sorting_group_id: ws_group_throttle_voltage
+      sorting_weight: 35
+  - platform: template
+    name: "Throttle Voltage 0.46 V"
+    id: throttle_voltage_046
+    optimistic: true
+    restore_value: true
+    initial_value: 0.625
+    min_value: 0
+    max_value: 1
+    step: 0.005
+    mode: slider
+    web_server:
+      sorting_group_id: ws_group_throttle_voltage
+      sorting_weight: 36
+  - platform: template
+    name: "Throttle Voltage 0.47 V"
+    id: throttle_voltage_047
+    optimistic: true
+    restore_value: true
+    initial_value: 0.62
+    min_value: 0
+    max_value: 1
+    step: 0.005
+    mode: slider
+    web_server:
+      sorting_group_id: ws_group_throttle_voltage
+      sorting_weight: 37
+  - platform: template
+    name: "Throttle Voltage 0.48 V"
+    id: throttle_voltage_048
+    optimistic: true
+    restore_value: true
+    initial_value: 0.615
+    min_value: 0
+    max_value: 1
+    step: 0.005
+    mode: slider
+    web_server:
+      sorting_group_id: ws_group_throttle_voltage
+      sorting_weight: 38
+  - platform: template
+    name: "Throttle Voltage 0.49 V"
+    id: throttle_voltage_049
+    optimistic: true
+    restore_value: true
+    initial_value: 0.61
+    min_value: 0
+    max_value: 1
+    step: 0.005
+    mode: slider
+    web_server:
+      sorting_group_id: ws_group_throttle_voltage
+      sorting_weight: 39
+  - platform: template
+    name: "Throttle Voltage 0.5 V"
+    id: throttle_voltage_050
+    optimistic: true
+    restore_value: true
+    initial_value: 0.605
+    min_value: 0
+    max_value: 1
+    step: 0.005
+    mode: slider
+    web_server:
+      sorting_group_id: ws_group_throttle_voltage
+      sorting_weight: 40
+  - platform: template
     name: "Throttle Voltage 0.6 V"
     id: throttle_voltage_060
     optimistic: true
@@ -486,7 +666,7 @@ number:
     mode: slider
     web_server:
       sorting_group_id: ws_group_throttle_voltage
-      sorting_weight: 40
+      sorting_weight: 41
   - platform: template
     name: "Throttle Voltage 0.8 V"
     id: throttle_voltage_080
