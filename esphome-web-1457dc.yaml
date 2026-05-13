@@ -122,117 +122,84 @@ script:
               pedal_duty = 1.0f;
           }
 
-          float v = v_nan;
           float volt_duty = 0.0f;
-          if (!isnan(v)) {
+          if (!isnan(v_nan)) {
+            float v = v_nan;
             if (v < 0.0f)
               v = 0.0f;
             if (v > 2.0f)
               v = 2.0f;
-            float y0, y1, t;
-            if (v >= 2.0f) {
-              volt_duty = gv(id(throttle_voltage_200).state);
-            } else if (v >= 1.8f) {
-              t = (v - 1.8f) / 0.2f;
-              y0 = gv(id(throttle_voltage_180).state);
-              y1 = gv(id(throttle_voltage_200).state);
-              volt_duty = y0 + t * (y1 - y0);
-            } else if (v >= 1.6f) {
-              t = (v - 1.6f) / 0.2f;
-              y0 = gv(id(throttle_voltage_160).state);
-              y1 = gv(id(throttle_voltage_180).state);
-              volt_duty = y0 + t * (y1 - y0);
-            } else if (v >= 1.4f) {
-              t = (v - 1.4f) / 0.2f;
-              y0 = gv(id(throttle_voltage_140).state);
-              y1 = gv(id(throttle_voltage_160).state);
-              volt_duty = y0 + t * (y1 - y0);
-            } else if (v >= 1.2f) {
-              t = (v - 1.2f) / 0.2f;
-              y0 = gv(id(throttle_voltage_120).state);
-              y1 = gv(id(throttle_voltage_140).state);
-              volt_duty = y0 + t * (y1 - y0);
-            } else if (v >= 1.0f) {
-              t = (v - 1.0f) / 0.2f;
-              y0 = gv(id(throttle_voltage_100).state);
-              y1 = gv(id(throttle_voltage_120).state);
-              volt_duty = y0 + t * (y1 - y0);
-            } else if (v >= 0.8f) {
-              t = (v - 0.8f) / 0.2f;
-              y0 = gv(id(throttle_voltage_080).state);
-              y1 = gv(id(throttle_voltage_100).state);
-              volt_duty = y0 + t * (y1 - y0);
-            } else if (v >= 0.6f) {
-              t = (v - 0.6f) / 0.2f;
-              y0 = gv(id(throttle_voltage_060).state);
-              y1 = gv(id(throttle_voltage_080).state);
-              volt_duty = y0 + t * (y1 - y0);
-            } else if (v >= 0.5f) {
-              t = (v - 0.5f) / 0.1f;
-              y0 = gv(id(throttle_voltage_050).state);
-              y1 = gv(id(throttle_voltage_060).state);
-              volt_duty = y0 + t * (y1 - y0);
-            } else if (v >= 0.49f) {
-              t = (v - 0.49f) / 0.01f;
-              y0 = gv(id(throttle_voltage_049).state);
-              y1 = gv(id(throttle_voltage_050).state);
-              volt_duty = y0 + t * (y1 - y0);
-            } else if (v >= 0.48f) {
-              t = (v - 0.48f) / 0.01f;
-              y0 = gv(id(throttle_voltage_048).state);
-              y1 = gv(id(throttle_voltage_049).state);
-              volt_duty = y0 + t * (y1 - y0);
-            } else if (v >= 0.47f) {
-              t = (v - 0.47f) / 0.01f;
-              y0 = gv(id(throttle_voltage_047).state);
-              y1 = gv(id(throttle_voltage_048).state);
-              volt_duty = y0 + t * (y1 - y0);
-            } else if (v >= 0.46f) {
-              t = (v - 0.46f) / 0.01f;
-              y0 = gv(id(throttle_voltage_046).state);
-              y1 = gv(id(throttle_voltage_047).state);
-              volt_duty = y0 + t * (y1 - y0);
-            } else if (v >= 0.45f) {
-              t = (v - 0.45f) / 0.01f;
-              y0 = gv(id(throttle_voltage_045).state);
-              y1 = gv(id(throttle_voltage_046).state);
-              volt_duty = y0 + t * (y1 - y0);
-            } else if (v >= 0.44f) {
-              t = (v - 0.44f) / 0.01f;
-              y0 = gv(id(throttle_voltage_044).state);
-              y1 = gv(id(throttle_voltage_045).state);
-              volt_duty = y0 + t * (y1 - y0);
-            } else if (v >= 0.43f) {
-              t = (v - 0.43f) / 0.01f;
-              y0 = gv(id(throttle_voltage_043).state);
-              y1 = gv(id(throttle_voltage_044).state);
-              volt_duty = y0 + t * (y1 - y0);
-            } else if (v >= 0.42f) {
-              t = (v - 0.42f) / 0.01f;
-              y0 = gv(id(throttle_voltage_042).state);
-              y1 = gv(id(throttle_voltage_043).state);
-              volt_duty = y0 + t * (y1 - y0);
-            } else if (v >= 0.41f) {
-              t = (v - 0.41f) / 0.01f;
-              y0 = gv(id(throttle_voltage_041).state);
-              y1 = gv(id(throttle_voltage_042).state);
-              volt_duty = y0 + t * (y1 - y0);
-            } else if (v >= 0.4f) {
-              t = (v - 0.4f) / 0.01f;
-              y0 = gv(id(throttle_voltage_040).state);
-              y1 = gv(id(throttle_voltage_041).state);
-              volt_duty = y0 + t * (y1 - y0);
-            } else if (v >= 0.2f) {
-              t = (v - 0.2f) / 0.2f;
-              y0 = gv(id(throttle_voltage_020).state);
-              y1 = gv(id(throttle_voltage_040).state);
-              volt_duty = y0 + t * (y1 - y0);
-            } else {
-              t = v / 0.2f;
-              y0 = gv(id(throttle_voltage_000).state);
-              y1 = gv(id(throttle_voltage_020).state);
-              volt_duty = y0 + t * (y1 - y0);
-            }
+
+            auto volt_lerp = [](float vv, float lo, float hi, float y0, float y1) {
+              return y0 + (vv - lo) / (hi - lo) * (y1 - y0);
+            };
+
+            auto throttle_volt_duty = [&]() -> float {
+              if (v >= 2.0f)
+                return gv(id(throttle_voltage_200).state);
+              if (v >= 1.8f)
+                return volt_lerp(v, 1.8f, 2.0f, gv(id(throttle_voltage_180).state),
+                                 gv(id(throttle_voltage_200).state));
+              if (v >= 1.6f)
+                return volt_lerp(v, 1.6f, 1.8f, gv(id(throttle_voltage_160).state),
+                                 gv(id(throttle_voltage_180).state));
+              if (v >= 1.4f)
+                return volt_lerp(v, 1.4f, 1.6f, gv(id(throttle_voltage_140).state),
+                                 gv(id(throttle_voltage_160).state));
+              if (v >= 1.2f)
+                return volt_lerp(v, 1.2f, 1.4f, gv(id(throttle_voltage_120).state),
+                                 gv(id(throttle_voltage_140).state));
+              if (v >= 1.0f)
+                return volt_lerp(v, 1.0f, 1.2f, gv(id(throttle_voltage_100).state),
+                                 gv(id(throttle_voltage_120).state));
+              if (v >= 0.8f)
+                return volt_lerp(v, 0.8f, 1.0f, gv(id(throttle_voltage_080).state),
+                                 gv(id(throttle_voltage_100).state));
+              if (v >= 0.6f)
+                return volt_lerp(v, 0.6f, 0.8f, gv(id(throttle_voltage_060).state),
+                                 gv(id(throttle_voltage_080).state));
+              if (v >= 0.5f)
+                return volt_lerp(v, 0.5f, 0.6f, gv(id(throttle_voltage_050).state),
+                                 gv(id(throttle_voltage_060).state));
+              if (v >= 0.49f)
+                return volt_lerp(v, 0.49f, 0.50f, gv(id(throttle_voltage_049).state),
+                                 gv(id(throttle_voltage_050).state));
+              if (v >= 0.48f)
+                return volt_lerp(v, 0.48f, 0.49f, gv(id(throttle_voltage_048).state),
+                                 gv(id(throttle_voltage_049).state));
+              if (v >= 0.47f)
+                return volt_lerp(v, 0.47f, 0.48f, gv(id(throttle_voltage_047).state),
+                                 gv(id(throttle_voltage_048).state));
+              if (v >= 0.46f)
+                return volt_lerp(v, 0.46f, 0.47f, gv(id(throttle_voltage_046).state),
+                                 gv(id(throttle_voltage_047).state));
+              if (v >= 0.45f)
+                return volt_lerp(v, 0.45f, 0.46f, gv(id(throttle_voltage_045).state),
+                                 gv(id(throttle_voltage_046).state));
+              if (v >= 0.44f)
+                return volt_lerp(v, 0.44f, 0.45f, gv(id(throttle_voltage_044).state),
+                                 gv(id(throttle_voltage_045).state));
+              if (v >= 0.43f)
+                return volt_lerp(v, 0.43f, 0.44f, gv(id(throttle_voltage_043).state),
+                                 gv(id(throttle_voltage_044).state));
+              if (v >= 0.42f)
+                return volt_lerp(v, 0.42f, 0.43f, gv(id(throttle_voltage_042).state),
+                                 gv(id(throttle_voltage_043).state));
+              if (v >= 0.41f)
+                return volt_lerp(v, 0.41f, 0.42f, gv(id(throttle_voltage_041).state),
+                                 gv(id(throttle_voltage_042).state));
+              if (v >= 0.4f)
+                return volt_lerp(v, 0.4f, 0.41f, gv(id(throttle_voltage_040).state),
+                                 gv(id(throttle_voltage_041).state));
+              if (v >= 0.2f)
+                return volt_lerp(v, 0.2f, 0.4f, gv(id(throttle_voltage_020).state),
+                                 gv(id(throttle_voltage_040).state));
+              return volt_lerp(v, 0.0f, 0.2f, gv(id(throttle_voltage_000).state),
+                               gv(id(throttle_voltage_020).state));
+            };
+
+            volt_duty = throttle_volt_duty();
+
             if (isnan(volt_duty))
               volt_duty = 0.0f;
             if (volt_duty < 0.0f)
