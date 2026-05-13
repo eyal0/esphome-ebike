@@ -470,7 +470,7 @@ number:
     id: throttle_voltage_020
     optimistic: true
     restore_value: true
-    initial_value: 0.875
+    initial_value: 1.0
     min_value: 0
     max_value: 1
     step: 0.005
@@ -483,7 +483,7 @@ number:
     id: throttle_voltage_040
     optimistic: true
     restore_value: true
-    initial_value: 0.66
+    initial_value: 1.0
     min_value: 0
     max_value: 1
     step: 0.005
@@ -496,7 +496,7 @@ number:
     id: throttle_voltage_041
     optimistic: true
     restore_value: true
-    initial_value: 0.655
+    initial_value: 1.0
     min_value: 0
     max_value: 1
     step: 0.005
@@ -509,7 +509,7 @@ number:
     id: throttle_voltage_042
     optimistic: true
     restore_value: true
-    initial_value: 0.65
+    initial_value: 1.0
     min_value: 0
     max_value: 1
     step: 0.005
@@ -522,7 +522,7 @@ number:
     id: throttle_voltage_043
     optimistic: true
     restore_value: true
-    initial_value: 0.645
+    initial_value: 1.0
     min_value: 0
     max_value: 1
     step: 0.005
